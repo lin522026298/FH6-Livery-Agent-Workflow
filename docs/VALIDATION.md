@@ -1,5 +1,7 @@
 # Validation
 
+The 1.3.1 export regression uses synthetic source-less projects to check stored alpha bytes after native readback and rejection of conflicting opacity and masks.
+
 Version 1.3.0 validates the bundled headless Workbench module hashes and CLI
 contract, synthetic native conversion, owned-output staging, isolated additive
 installation/readback/rollback, preservation of existing files, rolling backup

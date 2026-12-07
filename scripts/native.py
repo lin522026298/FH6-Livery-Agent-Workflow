@@ -29,8 +29,18 @@ def export(config, source, seed_path, output, name=None, thumbnail=None):
     work = copy.deepcopy(doc)
     for node in c.walk(work['root']):
         node['visible'] = True
-        if node.get('mask', False) or node.get('opacity', 1) != 1:
-            raise ValueError('Masks/group opacity need a separately validated export route')
+        if node.get('mask', False):
+            raise ValueError('Masks need a separately validated export route')
+        opacity = node.get('opacity', 1)
+        if opacity != 1:
+            if node.get('kind') != 'shape':
+                raise ValueError('Group opacity needs a separately validated export route')
+            # FLS may save the leaf's BGRA alpha again as a normalized float.
+            # artwork() writes the original byte; multiplying by the float again would attenuate it twice.
+            if (not isinstance(opacity, (int, float)) or not 0 <= opacity <= 1
+                    or not math.isclose(opacity, node['color'][3] / 255,
+                                        rel_tol=0, abs_tol=1e-7)):
+                raise ValueError('Leaf opacity differs from its stored BGRA alpha')
     seed_path = Path(seed_path).resolve(strict=True)
     header_seed = parse_header(seed_path.read_bytes())
     if header_seed.published:

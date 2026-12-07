@@ -29,7 +29,7 @@ metadata:
 1. 接新整车任务或重规划：读 [workflow.md](references/workflow.md)。
 2. 首次车型、遮罩/方向/开孔或跨面问题：读 [geometry-and-seams.md](references/geometry-and-seams.md)。
 3. 母稿、生图异常、清晰度与拟合分配：读 [art-and-fit.md](references/art-and-fit.md)。
-4. 文字、Logo、Q版与多预算：读 [decals.md](references/decals.md)。
+4. 文字、Logo、Q版、枯笔与局部珠光：读 [decals.md](references/decals.md)。
 5. Custom 或本地游戏导入：读 [windows-operations.md](references/windows-operations.md)，仅在任务已授权相应写入时执行。
 6. 安装发现、工具来源、版本和替代路线：读 [toolchain.md](references/toolchain.md)。
 7. 上车检查、独立审查、最终报告：读 [acceptance.md](references/acceptance.md)。
